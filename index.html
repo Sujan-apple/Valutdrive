@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VaultDrive – Vehicle Document Manager</title>
+    <meta name="description"
+        content="Securely store and manage all your vehicle documents including insurance, pollution certificates, RC books and more." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ========== AUTHENTICATION PAGE ========== -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-glow"></div>
+        <div class="auth-card">
+            <div class="auth-header-logo">
+                <div class="auth-logo">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="logoGradAuth" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="var(--accent)" />
+                                <stop offset="100%" stop-color="var(--accent2)" />
+                            </linearGradient>
+                            <linearGradient id="carGradAuth" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="var(--text-1, #f1f5f9)" />
+                                <stop offset="100%" stop-color="var(--text-2, #94a3b8)" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M50 15 L80 25 C80 50 68 70 50 80 C32 70 20 50 20 25 Z" stroke="url(#logoGradAuth)" stroke-width="5" stroke-linejoin="round" fill="rgba(99, 102, 241, 0.04)" />
+                        <path d="M40 40 A10 10 0 0 1 60 40" stroke="url(#logoGradAuth)" stroke-width="4.5" stroke-linecap="round" fill="none" />
+                        <path d="M37 47 L63 47 L59 38 L41 38 Z" fill="url(#carGradAuth)" />
+                        <path d="M29 52 C29 50 31 49 34 49 L66 49 C69 49 71 50 71 52 L73 60 C73 62 71 64 68 64 L32 64 C29 64 27 62 27 60 Z" fill="url(#carGradAuth)" />
+                        <circle cx="33" cy="56.5" r="2.5" fill="#10b981" />
+                        <circle cx="67" cy="56.5" r="2.5" fill="#10b981" />
+                        <circle cx="50" cy="56.5" r="5" stroke="url(#logoGradAuth)" stroke-width="2" fill="none" />
+                        <line x1="50" y1="51.5" x2="50" y2="53.5" stroke="url(#logoGradAuth)" stroke-width="1.5" />
+                        <line x1="50" y1="59.5" x2="50" y2="61.5" stroke="url(#logoGradAuth)" stroke-width="1.5" />
+                        <line x1="45" y1="56.5" x2="47" y2="56.5" stroke="url(#logoGradAuth)" stroke-width="1.5" />
+                        <line x1="53" y1="56.5" x2="55" y2="56.5" stroke="url(#logoGradAuth)" stroke-width="1.5" />
+                    </svg>
+                </div>
+                <h1 class="auth-title">VaultDrive</h1>
+                <p class="auth-subtitle">Secure Vehicle Document Manager</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tabLogin">Sign In</button>
+                <button class="auth-tab" id="tabRegister">Register</button>
+            </div>
+            
+            <form class="auth-form" id="authForm" onsubmit="event.preventDefault();">
+                <div class="auth-error-banner hidden" id="authError">
+                    <span class="auth-error-icon">⚠️</span>
+                    <span class="auth-error-text" id="authErrorMsg">Error message here</span>
+                </div>
+                
+                <div class="form-group-auth">
+                    <label for="authUsername">Username</label>
+                    <div class="auth-input-wrapper">
+                        <span class="auth-input-icon">👤</span>
+                        <input type="text" id="authUsername" placeholder="Enter username" autocomplete="username" required>
+                    </div>
+                </div>
+                
+                <div class="form-group-auth">
+                    <label for="authPassword">Password</label>
+                    <div class="auth-input-wrapper">
+                        <span class="auth-input-icon">🔒</span>
+                        <input type="password" id="authPassword" placeholder="Enter password" autocomplete="current-password" required>
+                        <button type="button" class="password-toggle" id="passwordToggle" title="Toggle password visibility">👁️</button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary auth-submit-btn" id="authSubmitBtn">
+                    Sign In
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="nav-logo">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="var(--accent)" />
+                            <stop offset="100%" stop-color="var(--accent2)" />
+                        </linearGradient>
+                        <linearGradient id="carGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="var(--text-1, #f1f5f9)" />
+                            <stop offset="100%" stop-color="var(--text-2, #94a3b8)" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M50 15 L80 25 C80 50 68 70 50 80 C32 70 20 50 20 25 Z" stroke="url(#logoGradNav)" stroke-width="5" stroke-linejoin="round" fill="rgba(99, 102, 241, 0.04)" />
+                    <path d="M40 40 A10 10 0 0 1 60 40" stroke="url(#logoGradNav)" stroke-width="4.5" stroke-linecap="round" fill="none" />
+                    <path d="M37 47 L63 47 L59 38 L41 38 Z" fill="url(#carGradNav)" />
+                    <path d="M29 52 C29 50 31 49 34 49 L66 49 C69 49 71 50 71 52 L73 60 C73 62 71 64 68 64 L32 64 C29 64 27 62 27 60 Z" fill="url(#carGradNav)" />
+                    <circle cx="33" cy="56.5" r="2.5" fill="#10b981" />
+                    <circle cx="67" cy="56.5" r="2.5" fill="#10b981" />
+                    <circle cx="50" cy="56.5" r="5" stroke="url(#logoGradNav)" stroke-width="2" fill="none" />
+                    <line x1="50" y1="51.5" x2="50" y2="53.5" stroke="url(#logoGradNav)" stroke-width="1.5" />
+                    <line x1="50" y1="59.5" x2="50" y2="61.5" stroke="url(#logoGradNav)" stroke-width="1.5" />
+                    <line x1="45" y1="56.5" x2="47" y2="56.5" stroke="url(#logoGradNav)" stroke-width="1.5" />
+                    <line x1="53" y1="56.5" x2="55" y2="56.5" stroke="url(#logoGradNav)" stroke-width="1.5" />
+                </svg>
+            </div>
+            <span class="nav-title">VaultDrive</span>
+        </div>
+        <div class="nav-actions">
+            <div class="user-profile hidden" id="userProfile">
+                <span class="user-avatar">👤</span>
+                <span class="user-name" id="navUsername">Guest</span>
+            </div>
+            <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+                <span class="theme-icon-dark">🌙</span>
+                <span class="theme-icon-light">☀️</span>
+                <span class="theme-label-dark">Dark</span>
+                <span class="theme-label-light">Light</span>
+            </button>
+            <button class="btn-ghost hidden" id="logoutBtn" title="Logout">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                Logout
+            </button>
+            <button class="btn-primary hidden" id="addVehicleBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Add Vehicle
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="homeSection">
+        <div class="hero-content">
+            <div class="hero-badge">🚗 All Your Vehicles, One Place</div>
+            <h1 class="hero-title">Manage Your <span class="gradient-text">Vehicle Documents</span> Effortlessly</h1>
+            <p class="hero-subtitle">Store insurance, pollution certificates, RC books and more — all organized by
+                vehicle, always in your pocket.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-num" id="vehicleCount">0</span>
+                    <span class="stat-label">Vehicles</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-num" id="docCount">0</span>
+                    <span class="stat-label">Documents</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-num" id="expiringCount">0</span>
+                    <span class="stat-label">Expiring Soon</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-card card-1">
+                <div class="fc-icon">📋</div>
+                <div class="fc-label">Insurance</div>
+                <div class="fc-status valid">Valid</div>
+            </div>
+            <div class="floating-card card-2">
+                <div class="fc-icon">🏛️</div>
+                <div class="fc-label">RC Book</div>
+                <div class="fc-status valid">Active</div>
+            </div>
+            <div class="floating-card card-3">
+                <div class="fc-icon">🌿</div>
+                <div class="fc-label">Pollution</div>
+                <div class="fc-status expiring">Expiring</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VEHICLES GRID ===== -->
+    <main class="main-container">
+
+        <!-- Search + Filter Bar -->
+        <div class="toolbar">
+            <div class="search-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search vehicles…" />
+            </div>
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">All</button>
+                <button class="filter-tab" data-filter="car">Cars</button>
+                <button class="filter-tab" data-filter="bike">Bikes</button>
+                <button class="filter-tab" data-filter="truck">Trucks</button>
+                <button class="filter-tab" data-filter="other">Others</button>
+            </div>
+        </div>
+
+        <!-- Alert Banner -->
+        <div id="alertBanner" class="alert-banner hidden">
+            <div class="alert-icon">⚠️</div>
+            <div class="alert-text">
+                <strong>Attention!</strong> Some documents are expiring soon. Check your vehicles.
+            </div>
+            <button class="alert-close" id="closeAlert">✕</button>
+        </div>
+
+        <!-- Vehicles Grid -->
+        <div class="vehicles-grid" id="vehiclesGrid">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="emptyState">
+            <div class="empty-icon">🚧</div>
+            <h3>No Vehicles Found</h3>
+            <p>Add your first vehicle to get started managing your documents.</p>
+            <button class="btn-primary" id="emptyAddBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Add Vehicle
+            </button>
+        </div>
+
+    </main>
+
+    <!-- ===== ADD VEHICLE MODAL ===== -->
+    <div class="modal-overlay hidden" id="addVehicleModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Add New Vehicle</h2>
+                <button class="modal-close" id="closeVehicleModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label>Vehicle Name *</label>
+                        <input type="text" id="vehicleName" placeholder="e.g. My Hyundai Venue" />
+                        <span class="field-error" id="err-vehicleName"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Make / Brand *</label>
+                        <input type="text" id="vehicleMake" placeholder="e.g. Hyundai" />
+                        <span class="field-error" id="err-vehicleMake"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Model *</label>
+                        <input type="text" id="vehicleModel" placeholder="e.g. Venue" />
+                        <span class="field-error" id="err-vehicleModel"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Year</label>
+                        <input type="number" id="vehicleYear" placeholder="e.g. 2022" min="1900" max="2100" />
+                        <span class="field-error" id="err-vehicleYear"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Vehicle Type</label>
+                        <select id="vehicleType">
+                            <option value="car">🚗 Car</option>
+                            <option value="bike">🏍️ Bike / Scooter</option>
+                            <option value="truck">🚛 Truck / Van</option>
+                            <option value="other">🚐 Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label>Registration Number</label>
+                        <input type="text" id="vehicleReg" placeholder="e.g. KA 01 AB 1234"
+                            style="text-transform:uppercase" />
+                        <span class="field-error" id="err-vehicleReg"></span>
+                    </div>
+                    <div class="form-group full">
+                        <label>Color</label>
+                        <div class="color-palette">
+                            <button class="color-chip active" data-color="#6366f1" style="background:#6366f1"></button>
+                            <button class="color-chip" data-color="#ef4444" style="background:#ef4444"></button>
+                            <button class="color-chip" data-color="#f59e0b" style="background:#f59e0b"></button>
+                            <button class="color-chip" data-color="#10b981" style="background:#10b981"></button>
+                            <button class="color-chip" data-color="#3b82f6" style="background:#3b82f6"></button>
+                            <button class="color-chip" data-color="#8b5cf6" style="background:#8b5cf6"></button>
+                            <button class="color-chip" data-color="#ec4899" style="background:#ec4899"></button>
+                            <button class="color-chip" data-color="#64748b" style="background:#64748b"></button>
+                            <button class="color-chip" data-color="#1e293b" style="background:#1e293b"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-ghost" id="cancelVehicleModal">Cancel</button>
+                <button class="btn-primary" id="saveVehicleBtn">Save Vehicle</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== VEHICLE DETAIL VIEW ===== -->
+    <div class="detail-overlay hidden" id="vehicleDetail">
+        <div class="detail-panel">
+            <!-- Back Button -->
+            <button class="back-btn" id="backBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6" />
+                </svg>
+                Back to Vehicles
+            </button>
+
+            <!-- Vehicle Header -->
+            <div class="detail-header" id="detailHeader">
+                <div class="detail-vehicle-icon" id="detailIcon">🚗</div>
+                <div class="detail-vehicle-info">
+                    <h2 id="detailName">Vehicle Name</h2>
+                    <p id="detailSub">Make · Model · Year</p>
+                    <div class="detail-reg" id="detailReg">REG NUMBER</div>
+                </div>
+                <button class="btn-primary detail-add-doc" id="addDocBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                    Add Document
+                </button>
+            </div>
+
+            <!-- Documents Section -->
+            <div class="docs-section">
+                <h3 class="section-title">Documents</h3>
+                <div class="docs-grid" id="docsGrid">
+                    <!-- Populated by JS -->
+                </div>
+                <div class="empty-docs hidden" id="emptyDocs">
+                    <div class="empty-icon">📂</div>
+                    <p>No documents yet. Add your first document!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ADD DOCUMENT MODAL ===== -->
+    <div class="modal-overlay hidden" id="addDocModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Add Document</h2>
+                <button class="modal-close" id="closeDocModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label>Document Type *</label>
+                        <select id="docType">
+                            <option value="">Select type…</option>
+                            <option value="insurance">🛡️ Insurance</option>
+                            <option value="pollution">🌿 Pollution Certificate (PUC)</option>
+                            <option value="rc">🏛️ RC Book / Registration</option>
+                            <option value="license">🪪 Driving License</option>
+                            <option value="fitness">✅ Fitness Certificate</option>
+                            <option value="tax">🧾 Road Tax</option>
+                            <option value="permit">📜 Permit</option>
+                            <option value="service">🔧 Service Record</option>
+                            <option value="other">📄 Other</option>
+                        </select>
+                        <span class="field-error" id="err-docType"></span>
+                    </div>
+                    <div class="form-group full">
+                        <label>Document Name *</label>
+                        <input type="text" id="docName" placeholder="e.g. Bajaj Allianz Insurance Policy"
+                            maxlength="100" />
+                        <span class="field-error" id="err-docName"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Issue Date</label>
+                        <input type="date" id="docIssue" />
+                        <span class="field-error" id="err-docIssue"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="date" id="docExpiry" />
+                        <span class="field-error" id="err-docExpiry"></span>
+                    </div>
+                    <div class="form-group full">
+                        <label>Policy / Document Number</label>
+                        <input type="text" id="docNumber" placeholder="e.g. OG-22-1234-5678-00000001" maxlength="60" />
+                        <span class="field-error" id="err-docNumber"></span>
+                    </div>
+                    <div class="form-group full">
+                        <label>Provider / Issuer</label>
+                        <input type="text" id="docProvider" placeholder="e.g. Bajaj Allianz" maxlength="80" />
+                    </div>
+                    <div class="form-group full">
+                        <div class="label-row">
+                            <label>Notes</label>
+                            <span class="char-count" id="notesCount">0 / 300</span>
+                        </div>
+                        <textarea id="docNotes" placeholder="Any additional notes…" rows="2" maxlength="300"></textarea>
+                    </div>
+                    <div class="form-group full">
+                        <label>Document File (optional)</label>
+                        <div class="file-drop" id="fileDrop">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                                <polyline points="17 8 12 3 7 8" />
+                                <line x1="12" y1="3" x2="12" y2="15" />
+                            </svg>
+                            <p>Drop file here or <span class="file-link">browse</span></p>
+                            <p class="file-hint">PDF, JPG, PNG up to 5MB</p>
+                            <input type="file" id="docFile" accept=".pdf,.jpg,.jpeg,.png" style="display:none" />
+                        </div>
+                        <div class="file-preview hidden" id="filePreview">
+                            <div class="file-preview-icon">📎</div>
+                            <div class="file-preview-name" id="filePreviewName"></div>
+                            <button class="file-remove" id="fileRemove">✕</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-ghost" id="cancelDocModal">Cancel</button>
+                <button class="btn-primary" id="saveDocBtn">Save Document</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DOCUMENT DETAIL MODAL ===== -->
+    <div class="modal-overlay hidden" id="docDetailModal">
+        <div class="modal doc-detail-modal">
+            <div class="modal-header">
+                <div class="doc-detail-type-icon" id="ddIcon">🛡️</div>
+                <h2 id="ddName">Document Name</h2>
+                <button class="modal-close" id="closeDocDetail">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="doc-detail-grid">
+                    <div class="dd-row"><span class="dd-label">Type</span><span class="dd-value" id="ddType">—</span>
+                    </div>
+                    <div class="dd-row"><span class="dd-label">Document No.</span><span class="dd-value"
+                            id="ddNumber">—</span></div>
+                    <div class="dd-row"><span class="dd-label">Provider</span><span class="dd-value"
+                            id="ddProvider">—</span></div>
+                    <div class="dd-row"><span class="dd-label">Issue Date</span><span class="dd-value"
+                            id="ddIssue">—</span></div>
+                    <div class="dd-row"><span class="dd-label">Expiry Date</span><span class="dd-value"
+                            id="ddExpiry">—</span></div>
+                    <div class="dd-row"><span class="dd-label">Status</span><span class="dd-value"
+                            id="ddStatus">—</span></div>
+                    <div class="dd-row full"><span class="dd-label">Notes</span><span class="dd-value"
+                            id="ddNotes">—</span></div>
+                </div>
+                <div id="ddFileSection" class="dd-file-section hidden">
+                    <button class="btn-primary" id="viewFileBtn">📎 View Attached File</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-danger" id="deleteDocBtn">🗑 Delete</button>
+                <button class="btn-ghost" id="closeDocDetail2">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DELETE CONFIRM MODAL ===== -->
+    <div class="modal-overlay hidden" id="deleteVehicleModal">
+        <div class="modal confirm-modal">
+            <div class="modal-header">
+                <h2>Delete Vehicle?</h2>
+                <button class="modal-close" id="closeDeleteModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete <strong id="deleteVehicleName"></strong> and all its documents? This
+                    cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-ghost" id="cancelDeleteVehicle">Cancel</button>
+                <button class="btn-danger" id="btnConfirmDeleteVehicle">Yes, Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast hidden" id="toast">
+        <div class="toast-icon" id="toastIcon">✅</div>
+        <span id="toastMsg">Saved!</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
